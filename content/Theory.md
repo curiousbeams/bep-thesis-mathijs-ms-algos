@@ -1,4 +1,10 @@
-# Theory
+---
+title: Theory
+numbering:
+  enumerator: 2.%s
+site:
+  outline_maxdepth: 2
+---
 
 ## Transmission electron microscopy
 Transmission electron microscopy (TEM) is a wave-based microscopy technique, similar to light microscopy, where the illumination by photons is replaced by electrons. 
@@ -60,7 +66,7 @@ $$
 \Psi(\boldsymbol{R}, z) = \varphi(\boldsymbol{R}, z)e^{2\pi i K_0z}
 $$
 Here we have also separated the $z$ from the full position vector $\boldsymbol{r}$.
-Substituting this into Eq.[](#time-independent-schrodinger) and dropping the second derivative compared to $z$ because it is assumed to be a slow moving envelope, as demonstrated by @Ming2013, yields:
+Substituting this into Eq. [](#time-independent-schrodinger) and dropping the second derivative compared to $z$ because it is assumed to be a slow moving envelope, as demonstrated by @Ming2013, yields:
 
 (simplified-time-independent-relativistically-corrected-schrodinger-equation)=
 $$
@@ -73,7 +79,7 @@ $$
 U_j(\boldsymbol{R}) = \frac{1}{\varepsilon} \int_{(j-1)\varepsilon}^{j\varepsilon} U(\boldsymbol{r}) \, \mathrm{d}z
 $$
 
-This new potential per slice can be substituted into Eq.[](#time-independent-schrodinger) and solving this differential equation gives the solution
+This new potential per slice can be substituted into Eq. [](#time-independent-schrodinger) and solving this differential equation gives the solution
 (multislice-simplified-schrodinger)=
 $$
 \varphi_j(\mathbf{R}) = \exp \left[ i\varepsilon \left( \frac{\Delta}{4\pi K_0} + \sigma U_j(\mathbf{R}) \right) \right] \varphi_{j-1}(\mathbf{R})
@@ -92,7 +98,7 @@ Diagram showing the working of the multislice algorithm @muller2006room
 
 Numerically, the multislice algorithm can be calculated both in realspace and using a Fourier transform.
 The latter is the more common approach, since using the fast Fourier transform (FFT) will result in a much faster calculation.
-If the slice thickness is sufficiently small, Eq.[](#multislice-simplified-schrodinger) can be rewritten as
+If the slice thickness is sufficiently small, Eq. [](#multislice-simplified-schrodinger) can be rewritten as
 $$
 \varphi_j(\mathbf{R}) = \exp \left( \frac{i\varepsilon\Delta}{4\pi K_0} \right) \exp \left[ i\varepsilon\sigma U_j(\mathbf{R}) \right] \varphi_{j-1}(\mathbf{R})
 $$
@@ -112,11 +118,11 @@ $$
 $$
 
 ## Python implementation
-To implement Eq.[](#multislice-simplified-schrodinger) numerically we start with a discretized illumination wavefunction which is a 2D complex array as well as a 3D potential array.
-The potential array is already a potential for each slice calculated using Eq.[](#potential-slices).
+To implement Eq. [](#multislice-simplified-schrodinger) numerically we start with a discretized illumination wavefunction which is a 2D complex array as well as a 3D potential array.
+The potential array is already a potential for each slice calculated using Eq. [](#potential-slices).
 This is handled by the abTEM @madsen_abtem_2021 library with a Waves object and Potential object respectively which handles the array and the metadata like energy and wavelength 
 and also provided a range of functions like detection with detectors and easily scanning a range of positions.
-Because in Eq.[](#multislice-simplified-schrodinger) the 2D laplacian is an operator acting on the wavefunction is in the exponent, we need to use the Taylor expansion of the exponent.
+Because in Eq. [](#multislice-simplified-schrodinger) the 2D laplacian is an operator acting on the wavefunction is in the exponent, we need to use the Taylor expansion of the exponent.
 $$
 e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!}
 $$

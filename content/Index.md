@@ -5,12 +5,9 @@ site:
   hide_toc: true
   hide_title_block: true
   hide_authors: false
-      
 numbering:
   title:
     enabled: false
-
-# no-update-date: true
 ---
 
 +++ { "kind": "split-image" }

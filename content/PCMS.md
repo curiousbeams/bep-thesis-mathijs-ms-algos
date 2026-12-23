@@ -1,8 +1,16 @@
-# Propagator Corrected MS
+---
+title: Propagator Corrected MS
+label: PCMS
+numbering:
+  enumerator: 3.%s
+site:
+  outline_maxdepth: 2
+---
+
 ## Theoretical Framework
 The CMS approximates the Ewald sphere as a parabola.
 Therefore, it is only accurate for small scattering angles which is not a good approximation when the accelerating voltage is lower and the electrons scatter at higher angles.
-An improved algorithm which accounts for this, a modification of Eq.[](#multislice-simplified-schrodinger), was recently proposed @Ming2013.
+An improved algorithm which accounts for this, a modification of Eq. [](#multislice-simplified-schrodinger), was recently proposed @Ming2013.
 
 ```{figure} ./images/Ewald_sphere_approximation.png
 :label: Ewald_sphere_approximation
@@ -25,7 +33,7 @@ $$
 Here we find the CMS operator inside the square brackets in addition to a series of higher order terms to correct for the Ewald sphere curvature.
 
 ## Python Implementation
-Eq.[](#propagator_corrected_multislice_taylor_series) can be implemented numerically by utilizing the same method used for the exponent series where the higher powers of the propagator part can be calculated by applying the operator multiple times.
+Eq. [](#propagator_corrected_multislice_taylor_series) can be implemented numerically by utilizing the same method used for the exponent series where the higher powers of the propagator part can be calculated by applying the operator multiple times.
 After adding the right prefactor and taking the exponent we end up with correct result [Code. 3](#propagator-taylor-series).
 
 To calculate the exponent of this series we use the same exponential as in the previous chapter [Code. 2](#multislice_exponential-series).

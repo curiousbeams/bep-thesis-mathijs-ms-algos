@@ -1,6 +1,13 @@
-# Additional plots
-(FFTvsRS)=
+---
+title: Additional plots
+numbering:
+  enumerator: A.%s
+site:
+  hide_outline: true
+---
+
 ```{figure} ./plots/FFTvsRS_24.png
+:label: FFTvsRS
 :width: 100%
 :align: center
 

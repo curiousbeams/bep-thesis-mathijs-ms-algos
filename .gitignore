@@ -1,3 +1,14 @@
 # MyST build outputs
 _build
+exports/
 *.pdf
+
+# Python
+__pycache__/
+*.py[oc]
+.venv
+.ipynb_checkpoints/
+
+# Editors
+.DS_Store
+node_modules/

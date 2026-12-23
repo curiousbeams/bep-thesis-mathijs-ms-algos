@@ -1,34 +1,115 @@
+# See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
+  id: curious-beams-bep-thesis-mathijs-ms-algos
   title: Implementation of more accurate multislice algorithms for low energy TEM
+  subtitle: Integrating propagator-corrected and fully-corrected methods into open-source simulation software
   short_title: Accurate TEM Multislice
-  # description:
-  keywords: [Jupyter Book, TU Delft, Bachelor eindproject, BEP, Bachelor thesis]
-
+  description: >-
+    Bachelor thesis in Applied Physics at TU Delft: the propagator corrected (PCMS) and fully
+    corrected (FCMS) multislice algorithms, and coherent backscattering, implemented in abTEM and
+    compared with the conventional multislice for SrTiO3 at low electron energies.
+  keywords:
+    - transmission electron microscopy
+    - multislice
+    - low-voltage TEM
+    - backscattering
+    - abTEM
   github: https://github.com/curiousbeams/bep-thesis-mathijs-ms-algos
   date: 2026-03-11
-  
-    # used to load /reuse materials from other repositories
-  # references:
-  #   myst-guide: https://mystmd.org/guide
-  #   JB-workshop: https://jupyter-book.github.io/workshop-template/
-    
-  exclude: 
-    - datalog.md
-    
+  thumbnail: content/figures/cover.png
   bibliography:
     - references.bib
-  
+  math:
+    # MyST writes \partial as Typst's `diff`, which Typst 0.14 renamed to `partial`. Typst gets
+    # this macro as `#let diff = $∂$`, so the PDF builds; the site never uses \diff.
+    '\diff': '∂'
   jupyter: true
-  
-extends:
-  - toc.yml     # includes table of contents
-  - export.yml  # includes export configurations
-  - plugins.yml
-  - authors.yml
+  # For live notebooks with `myst start`, run a local Jupyter server (see README.md) and use
+  # this block instead of `jupyter: true`.
+  # jupyter:
+  #   server:
+  #     url: 'http://localhost:8888'
+  #     token: 'thesis'
+  requirements:
+    - 'Dockerfile'
+    - requirements.txt
+  resources:
+    - content/notebooks/**/*
+  exclude:
+    - README.md
+  settings:
+    output_matplotlib_strings: remove
+  authors:
+    - id: student
+      name: Mathijs van den Doel
+      affiliations: [tud]
+  contributors:
+    - id: supervisor-1
+      name: Dr. Georgios Varnavides
+      orcid: 0000-0001-8338-3323
+      affiliations: [tud]
+    - id: committee-1
+      name: Prof. Dr. Jacob Hoogenboom
+      affiliations: [tud]
+    - id: committee-2
+      name: Dr. Ali Gheidari
+      affiliations: [tud]
+  affiliations:
+    - id: tud
+      department: Imaging Physics, Applied Sciences
+      institution: Delft University of Technology
+      address: Gebouw 22, Lorentzweg 1, 2628 CJ, Delft, NL
+      ror: 02e2c7k09
+  exports:
+    - format: meca
+    # The thesis PDF, with the TU Delft Typst template. `curvenote submit` builds every export,
+    # and the curvenote workflows' container has Typst, so the PDF is a download on the site.
+    - format: typst
+      template: https://github.com/TUD-JB-OS/typst_template.git
+      output: exports/report_typst.pdf
+      id: report_typst
+      cover_page_variant: graphical
+      cover_background_image: content/figures/cover.png
+      title_page_variant: "formal"
+      title_page_image_anchor: bottom
+      title_page_image_width_cm: 3
+      title_page_image_dx_cm: 0
+      title_page_image_dy_cm: -3.0
+      show_cover_full: true
+      show_title_page: true
+      show_title_page_image: false
+      show_contributor_affiliations: true
+      show_toc: true
+      show_list_of_figures: false
+      show_list_of_tables: false
+      frontmatter_numbering: roman
+      mainmatter_numbering: arabic
+  options:
+    thesis_degree: Bachelor of Science
+    thesis_program: Applied Physics
+    thesis_faculty: Faculty of Applied Science
+    thesis_institution: Delft University of Technology
+    thesis_defense_date: Friday December 19, 2025
+  toc:
+    - file: content/Index.md
+    - file: content/Introduction.md
+    - file: content/Theory.md
+    - file: content/PCMS.md
+    - file: content/FCMS.md
+    - file: content/ComparativeAnalysis.md
+    - file: content/Conclusion.md
+    - file: content/Recommendations.md
+    - title: Notebooks
+      children:
+        - file: content/notebooks/multislice_fast.ipynb
+        - file: content/notebooks/planewave_multislice.ipynb
+        - file: content/notebooks/CBED_multislice.ipynb
+    - title: Appendix
+      children:
+        - file: content/AdditionalPlots.md
+        - file: content/notebooks/thesis_sourcecode.md
 
-
-  
 site:
   template: book-theme
   options:
@@ -36,9 +117,3 @@ site:
     logo: style/tudelft.png
     logo_dark: style/tudelft-dark.png
     hide_authors: true
-    style: style/custom.css
-  actions:
-    - title: PDF
-      url: ./exports/report_tex.pdf
-    - title: Typst PDF
-      url: ./exports/report_typst.pdf

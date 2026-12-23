@@ -1,4 +1,11 @@
-# Comparative Analysis 
+---
+title: Comparative Analysis
+numbering:
+  enumerator: 5.%s
+site:
+  outline_maxdepth: 2
+---
+
 ## Planewave Diffraction Comparison
 At first glance, the PCMS and FCMS seem to create the same changes compared to the CMS in realspace.
 There are clear differences in the higher scattering angles between both methods with conventional multislice.
@@ -41,7 +48,9 @@ To show the difference between them we can go to an even lower voltage, namely 5
 :label: fig:SrTiO3_PW_24_RGB_5kV
 :align: center
 :width: 50%
+
 Thickness 24c
+```
 :::
 
 :::{tab-item} 48 unit cells z thickness
@@ -49,7 +58,9 @@ Thickness 24c
 :label: fig:SrTiO3_PW_48_RGB_5kV
 :align: center
 :width: 50%
+
 Thickness 48c
+```
 :::
 
 ::::
@@ -62,8 +73,8 @@ From these plots we can observe that the 3 methods differ in terms of high angle
 Thus far we have only used planewave illumination. Although this is great for demonstrating the method, it is not possible to create pure planewave illumination in a real TEM.
 Therefore, we will now perform the same simulation but with a converged probe. 
 
-(CBED-all)=
 ```{figure} ./plots/CBED_all_24.png
+:label: CBED-all
 :width: 100%
 :align: center
 
@@ -87,7 +98,7 @@ To account for this, we perform a STEM measurement where we take the same conver
 
 A gridscan was performed on a grid of 2x2 the unitcell size with a sampling distance of 0.2 Å on a sample of 8x8x24 unitcells of SrTiO$_3$.
 The sampling was based on the Nyquist sampling rate of the highest energy beam.
-For each scan a multislice simulation was performed with a sampling size of 0.1 Å and a slice thickness of 0.2 Å $with a probe semi-angle cutoff of 20 mrad.
+For each scan a multislice simulation was performed with a sampling size of 0.1 Å and a slice thickness of 0.2 Å with a probe semi-angle cutoff of 20 mrad.
 For each of the final exit waves for each position a annular detector was applied with an inner diameter of 25 mrad (just outside the central beam) and no outer radius. 
 The lowest energy of these scans was 20 keV, because at 10 keV, the probe size is much larger than the distance between the atoms. This makes the probe exitwave less position dependent since at each scan location the probe sees most of the unitcell, resulting in a very blurry scan. This process can also be observed with the chosen voltages since for each lowering of the voltage the final image becomes blurrier.
 
@@ -98,8 +109,9 @@ The lowest energy of these scans was 20 keV, because at 10 keV, the probe size i
 
 Position and size of the grid scan for a sample of 8x8x24 unitcells of SrTiO3
 ```
-(pacbed_fig)=
+
 ```{figure} ./plots/PACBED.png
+:label: pacbed_fig
 :width: 100%
 :align: center
 

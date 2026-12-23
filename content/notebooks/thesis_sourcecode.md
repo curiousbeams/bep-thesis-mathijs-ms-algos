@@ -1,14 +1,20 @@
-# Source code
+---
+title: Source code
+site:
+  hide_outline: true
+---
+
 The functions used to compute the multislice algorithms described in this thesis. 
 This notebooks is not meant to be ran. 
 For more information on the code please visit the abTEM [GitHub](https://github.com/abTEM/abTEM).
 
-```{note} The code has changed somewhat compared to the original paper to meet the requirements of abTEM. The code as it is shown here is the code that is currently in abTEM.
+```{note}
+The code has changed somewhat compared to the original paper to meet the requirements of abTEM. The code as it is shown here is the code that is currently in abTEM.
 ```
 
-(conventional-operator)=
-```{code-cell} python
-:caption: The realspace conventional multislice step argument including the 2D Laplacian (propagator) and transmission operator. 
+```{code} python
+:label: conventional-operator
+:caption: The realspace conventional multislice step argument including the 2D Laplacian (propagator) and transmission operator.
 def conventional_operator(
     waves: np.ndarray | da.core.Array,
     laplace: Callable,
@@ -33,8 +39,8 @@ def conventional_operator(
     return laplace(waves) / (4 * np.pi * K0) + transmission_function * waves
 ```
 
-(multislice_exponential-series)=
-```{code-cell} python
+```{code} python
+:label: multislice_exponential-series
 :caption: The multislice exponential series used to calculate the exponent of the 2D Laplacian and transmission operator @multislice-simplified-schrodinger. Might not converge for certain simulation parameters.
 def _multislice_exponential_series(
     waves: np.ndarray | da.core.Array,
@@ -100,8 +106,8 @@ def _multislice_exponential_series(
     return waves
 ```
 
-(propagator-taylor-series)=
-```{code-cell} python
+```{code} python
+:label: propagator-taylor-series
 :caption: Taylor series of the Propagator Corrected Multislice (PCMS) @propagator_corrected_multislice_taylor_series.
 def propagator_taylor_series(
     waves: np.ndarray | da.core.Array,
@@ -138,8 +144,8 @@ def propagator_taylor_series(
     return (series + waves * transmission_function) * 1.0j * thickness
 ```
 
-(full-series)=
-```{code-cell} python
+```{code} python
+:label: full-series
 :caption: Taylor series of the Fully Corrected Multislice (FCMS) @fully-corrected-ms-ts. Also used for the backscatter operator.
 def full_series(
     waves: np.ndarray | da.core.Array,
@@ -168,8 +174,8 @@ def full_series(
     return series * 1.0j * thickness
 ```
 
-(calculate-backscatter)=
-```{code-cell} python
+```{code} python
+:label: calculate-backscatter
 :caption: Part of the full multislice step that calculates the backscattered wave per slice @bs-operator.
 # constants and prefactors
 K0 = 1 / wavelength
@@ -226,8 +232,8 @@ backscatter *= (
 waves._array = waves._array - backscatter
 ```
 
-(back-propagate_backscattered-waves)=
-```{code-cell} python
+```{code} python
+:label: back-propagate_backscattered-waves
 :caption: Function for reconstructing the full backscatter signal by multislicing all backscattered wave back through the sample and coherently summing all parts @backscatter-formula.
 def _back_propagate_backscattered_waves(
     backscattered_waves: Waves,

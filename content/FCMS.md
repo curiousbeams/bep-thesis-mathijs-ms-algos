@@ -1,8 +1,15 @@
-(FCMS)=
-# Fully Corrected MS
+---
+title: Fully Corrected MS
+label: FCMS
+numbering:
+  enumerator: 4.%s
+site:
+  outline_maxdepth: 2
+---
+
 ## Theoretical Framework
 ### Improved Multislice
-Starting from Eq.~\ref{time-independent relativistically corrected Schrödinger equation}, one can come to the following version of the multislice equation, as demonstrated by~\citet{Ming2013}
+Starting from Eq. [](#time-independent-schrodinger), one can come to the following version of the multislice equation, as demonstrated by @Ming2013
 
 (fully-corrected-ms)=
 $$
@@ -18,7 +25,7 @@ $$
 This formula is a power series of the part inside the exponent of the original CMS and for that reason we can calculate the nth power by applying the the same function used to calculate the inside of the exponent $n$ times.
 
 ## Backscattering
-Besides the improvement in accuracy achieved by Eq.[](#fully-corrected-ms) we can also simulate the backscattering effect where the electrons have a small chance of backscattering of the sample.
+Besides the improvement in accuracy achieved by Eq. [](#fully-corrected-ms) we can also simulate the backscattering effect where the electrons have a small chance of backscattering of the sample.
 We define a wave vector operator @CHEN2025103778
 
 $$
@@ -66,11 +73,11 @@ In reality however, this is often not the case and instead the waves are incoher
 ## Python Implementation
 ### Improved Multislice
 As described earlier, we can calculate the powers of the conventional multislice step inside the FCMS taylor series by applying the CMS step multiple times.
-Summing these powers until a chosen order $n$ with the correct prefactor gives us Eq.[](#fully-corrected-ms-ts).
+Summing these powers until a chosen order $n$ with the correct prefactor gives us Eq. [](#fully-corrected-ms-ts).
 After which we again use the exponential series to calculate its exponent [Code. 4](#full-series).
 
-Because Eq.[](#khat-operator-ts) and Eq.[](#khat-operator-reciprocal-ts) also use the fully corrected multislice power series we can reuse it, except for the
-prefactor in Eq.~\ref{khat_operator_reciprocal_taylor_expansion} being slightly different.
+Because Eq. [](#khat-operator-ts) and Eq. [](#khat-operator-reciprocal-ts) also use the fully corrected multislice power series we can reuse it, except for the
+prefactor in Eq. [](#khat-operator-reciprocal-ts) being slightly different.
 For this reason, we introduce the ability to override the prefactor.
 
 ### Backscattering
@@ -80,7 +87,7 @@ For storing the backscattered wave at each slice, abTEM provides a functionality
 This is very useful to see the forming of the exit wave inside the sample.
 But, by overriding these exit planes with our backscattered wave at each slice, we can easily calculate the total backscattered wavefunction without heavy modifications to the existing codebase.
 
-Because we store a backscattered wave at each slice and not the operator and since the multislice operator is linear, we can use Eq.[](#backscatter-formula) in a more efficient way.
+Because we store a backscattered wave at each slice and not the operator and since the multislice operator is linear, we can use Eq. [](#backscatter-formula) in a more efficient way.
 Starting at the last slice ($j=N$), we take the part of the wave that backscattered at that slice and apply the multislice operator once to take it to slice $N-1$.
 There we add the backscattered wave coming from that slice and apply the multislice operator again on this new total wave.
 This process is repeated for the entire specimen until we reach the entrance surface [Code. 6](#back-propagate_backscattered-waves).

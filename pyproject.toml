@@ -1,0 +1,25 @@
+[project]
+name = "bep-thesis-mathijs-ms-algos"
+version = "0.1.0"
+description = "Bachelor thesis on more accurate multislice algorithms for low energy TEM, implemented in abTEM"
+readme = "README.md"
+authors = [
+    { name = "Mathijs van den Doel" }
+]
+requires-python = ">=3.12"
+# Everything here goes into the kernel image that runs the notebooks (Dockerfile and
+# requirements.txt); tools for writing and building the site are in the dev group below.
+dependencies = [
+    "abtem>=1.0.10",          # 1.0.10 is the first release with PCMS, FCMS and backscattering
+    "ase",
+    "numpy>=2.2",
+    "matplotlib>=3.10.8",
+    "ipywidgets",
+    "ipykernel>=7.2.0",
+    "jupyterlab>=4.5",
+]
+
+[dependency-groups]
+dev = [
+    "mystmd>=1.15.0",
+]
