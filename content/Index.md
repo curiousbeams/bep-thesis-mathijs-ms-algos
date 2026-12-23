@@ -12,16 +12,20 @@ numbering:
 
 +++ { "kind": "split-image" }
 
+Bachelor Thesis Applied Physics
+
 ## Implementation of more accurate multislice algorithms for low energy TEM
 
-Integrating propagator-corrected and fully-corrected methods into open-source
-simulation software
+Integrating propagator-corrected and fully-corrected methods into open-source simulation software
 
 Author: Mathijs van den Doel  
-Supervisor: Dr. Georgios Varnavides 
+Supervisor: Dr. Georgios Varnavides  
+Department of Imaging Physics, Delft University of Technology
 
-![](figures/cover.png)
+{button}`Start reading <Introduction.md>`
+{button}`Notebooks <notebooks/multislice_fast.ipynb>`
 
+![Cover: a simulated electron diffraction pattern](figures/cover.png)
 
 +++
 
